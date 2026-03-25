@@ -68,6 +68,10 @@ export class SqliteStore {
   }
 
   private initializeTables(basePath: string) {
+    // Enable foreign key constraints — SQLite disables them by default.
+    // Without this, ON DELETE CASCADE clauses have no effect.
+    this.db.run('PRAGMA foreign_keys = ON;');
+
     this.db.run(`
       CREATE TABLE IF NOT EXISTS kv (
         key TEXT PRIMARY KEY,
